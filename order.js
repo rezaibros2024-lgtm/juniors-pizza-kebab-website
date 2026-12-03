@@ -33,7 +33,7 @@
     sauce:   { n: 'Extra sauce', p: 1, max: 5, help: 'Garlic, chilli, BBQ or sweet chilli — tell us which in the notes' },
     kmeat:   { n: 'Extra kebab meat', p: 3.5, max: 3 },
     wchick:  { n: 'Extra chicken', p: 3.5, max: 3 },
-    wbeef:   { n: 'Extra beef doner', p: 3.5, max: 3 },
+    wbeef:   { n: 'Extra lamb doner', p: 3.5, max: 3 },
     sgarlic: { n: 'Garlic sauce', p: 1, max: 3 },
     schilli: { n: 'Chilli sauce', p: 1, max: 3 },
     sbbq:    { n: 'BBQ sauce', p: 1, max: 3 },
