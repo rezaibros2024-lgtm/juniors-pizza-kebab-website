@@ -13,7 +13,7 @@
   var WA_NUM = '61470483325';
   /* Paste the shop's online ordering link here (e.g. DoorDash Online Ordering) to turn on
      "Order & pay online" everywhere on the site. Leave empty to keep call/message ordering. */
-  var ONLINE_URL = '';
+  var ONLINE_URL = 'https://order.online/business/juniors-pizza--kebab-13082104';
   var STORE_KEY = 'jpk-order-v1';
 
   var EXTRAS = {
