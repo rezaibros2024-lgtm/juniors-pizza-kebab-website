@@ -155,7 +155,7 @@
     var de = document.getElementById('deals');
     if (de) {
       Array.prototype.forEach.call(de.querySelectorAll('.kb'), function (kb) {
-        if ($('.deal-go', kb)) { return; }
+        if ($('.deal-go', kb) || kb.hasAttribute('data-no-add')) { return; }
         register({
           name: txt($('h3', kb)), desc: txt($('p', kb)), type: 'plain', sizes: [], base: money(txt($('b', kb))),
           needNote: true, hint: 'Tell us your choices, including pizza flavours, sauce and drinks'
