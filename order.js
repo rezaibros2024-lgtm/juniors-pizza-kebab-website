@@ -5,8 +5,8 @@
 (function () {
   'use strict';
 
-  var PHONE_TEL = '+61395534025';
-  var PHONE_SHOW = '(03) 9553 4025';
+  var PHONE_TEL = '+61470483325';
+  var PHONE_SHOW = '0470 483 325';
   var EMAIL = 'admin@juniorspizzakebab.com.au';
   var FB_URL = 'https://m.me/61594126336340';
   var DD_URL = 'https://www.doordash.com/store/junior%27s-pizza-cheltenham-30840739/41673549/';
@@ -135,7 +135,7 @@
       });
     }
 
-    [['kebabs', 'kebab', ''], ['hsp', 'hsp', 'HSP '], ['parma', 'plain', ''], ['sides', 'plain', '']].forEach(function (g) {
+    [['kebabs', 'kebab', ''], ['hsp', 'hsp', 'HSP '], ['platters', 'platter', ''], ['parma', 'plain', ''], ['sides', 'plain', '']].forEach(function (g) {
       var sec = document.getElementById(g[0]);
       if (!sec) { return; }
       Array.prototype.forEach.call(sec.querySelectorAll('figure'), function (fig) {
@@ -145,20 +145,35 @@
           name: g[2] + txt($('span', cap)), desc: txt($('p', cap)), type: g[1],
           sizes: [], base: money(txt($('b', cap)))
         };
-        if (g[1] === 'hsp') { item.needNote = true; item.hint = 'Which sauce? (BBQ, chilli, garlic, sweet chilli)'; }
+        if (g[1] === 'hsp') { item.needNote = true; item.hint = 'Which sauce? (BBQ, chilli, garlic, sweet chilli)'; item.meats = ['Chicken', 'Lamb', 'Mixed (chicken and lamb)']; }
+        if (g[1] === 'platter') { item.needNote = true; item.hint = 'Which sauce? (BBQ, chilli, garlic, sweet chilli)'; }
         register(item, fig, false);
       });
     });
 
-    var dr = document.getElementById('drinks');
-    if (dr) {
+    /* Deals with their own online ordering link are ordered there; the rest go in the basket. */
+    var de = document.getElementById('deals');
+    if (de) {
+      Array.prototype.forEach.call(de.querySelectorAll('.kb'), function (kb) {
+        if ($('.deal-go', kb)) { return; }
+        register({
+          name: txt($('h3', kb)), desc: txt($('p', kb)), type: 'plain', sizes: [], base: money(txt($('b', kb))),
+          needNote: true, hint: 'Tell us your choices, including pizza flavours, sauce and drinks'
+        }, kb.firstElementChild, false);
+      });
+    }
+
+    ['sides', 'drinks'].forEach(function (id) {
+      var dr = document.getElementById(id);
+      if (!dr) { return; }
       Array.prototype.forEach.call(dr.querySelectorAll('.ln'), function (row) {
         var parts = txt($('span', row)).split(/\s—\s/);
         var item = { name: parts[0], desc: parts[1] || '', type: 'plain', sizes: [], base: money(txt($('b', row))) };
         if (parts[1]) { item.needNote = true; item.hint = 'Which one? ' + parts[1]; }
+        if (item.name === 'Dipping sauce') { item.needNote = true; item.hint = 'Which sauce? (BBQ, chilli, garlic, sweet chilli)'; }
         register(item, row, true);
       });
-    }
+    });
   }
 
   /* ---------- UI shell ---------- */
@@ -258,13 +273,20 @@
   function openItem(id) {
     cur = ITEMS[id];
     if (!cur) { return; }
-    sel = { size: null, ex: {}, qty: 1 };
+    sel = { size: null, meat: null, ex: {}, qty: 1 };
     var h = '<form class="oa-in" novalidate><h3 id="oa-i-title">' + esc(cur.name) + '</h3>';
     if (cur.desc && !cur.needNote) { h += '<p class="oa-desc">' + esc(cur.desc) + '</p>'; }
     if (cur.sizes.length) {
       h += '<fieldset><legend><h4>Choose a size</h4></legend>';
       cur.sizes.forEach(function (s, i) {
         h += '<label class="oa-opt"><span><input type="radio" name="oa-sz" value="' + i + '">' + esc(s.label) + '</span><span>' + fmt(s.price) + '</span></label>';
+      });
+      h += '</fieldset>';
+    }
+    if (cur.meats) {
+      h += '<fieldset><legend><h4>Choose your meat</h4></legend>';
+      cur.meats.forEach(function (m, i) {
+        h += '<label class="oa-opt"><span><input type="radio" name="oa-meat" value="' + i + '">' + esc(m) + '</span></label>';
       });
       h += '</fieldset>';
     }
@@ -294,6 +316,9 @@
         if (!gfAllowed()) { delete sel.ex.gf; }
         refresh();
       });
+    });
+    Array.prototype.forEach.call(form.querySelectorAll('input[name=oa-meat]'), function (r) {
+      r.addEventListener('change', function () { sel.meat = cur.meats[parseInt(r.value, 10)]; refresh(); });
     });
     Array.prototype.forEach.call(form.querySelectorAll('.oa-row[data-k] button'), function (b) {
       b.addEventListener('click', function () {
@@ -338,11 +363,12 @@
     var err = $('#oa-err', itemDlg);
     var note = $('#oa-note', itemDlg).value.trim();
     if (cur.sizes.length && sel.size === null) { err.textContent = 'Please choose a size.'; return; }
+    if (cur.meats && !sel.meat) { err.textContent = 'Please choose your meat.'; return; }
     if (cur.needNote && !note) { err.textContent = cur.hint; $('#oa-note', itemDlg).focus(); return; }
     var size = cur.sizes.length ? cur.sizes[sel.size] : null;
     var ex = Object.keys(sel.ex).map(function (k) { return { n: EXTRAS[k].n, q: sel.ex[k], p: EXTRAS[k].p }; });
     cart.push({
-      name: cur.name, size: size ? size.label : '', ex: ex, note: note,
+      name: cur.name, size: size ? size.label : (sel.meat || ''), ex: ex, note: note,
       unit: unitPrice(), qty: sel.qty
     });
     save();
