@@ -547,6 +547,13 @@
     build();
     load();
     updateBar();
+    /* site.js calls this if a page's prices were refreshed from the homepage menu. */
+    window.JPKOrder = { refresh: function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.oa-end'), function (e) { e.parentNode.insertBefore($('b', e), e); e.parentNode.removeChild(e); });
+      Array.prototype.forEach.call(document.querySelectorAll('.oa-add'), function (b) { b.parentNode.removeChild(b); });
+      ITEMS = {};
+      readMenu();
+    } };
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
 })();
