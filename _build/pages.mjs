@@ -37,7 +37,7 @@ export const pages = [
   photo: { img: 'wrap-mixed', alt: 'Doner kebab wrap filled with chicken, lamb, lettuce, tomato and onion' },
   body: ({ section, allergy }) => menuWrap(
     section('kebabs'), section('platters'),
-    section('deals', { only: ['2 Wraps + 2 Cans'], title: 'Kebab deal', note: 'Order online for pickup, or call 0470 483 325' }),
+    section('deals', { only: ['Chicken Wrap Meal Deal', '2 Wraps + 2 Cans'], title: 'Kebab deals', note: 'Order online for pickup, or call 0470 483 325' }),
     section('pizzas', { only: ['Kebab Pizza'], title: 'Kebab on a pizza', note: 'Lamb doner, onion, capsicum and garlic sauce' }),
     allergy) + copy(`
 <h2>Wrap, platter or HSP?</h2>
@@ -87,7 +87,7 @@ export const pages = [
   lede: 'A small pizza, a chicken wrap or a small HSP, with a can of drink. Tuesday to Thursday, 11:30am to 3pm.',
   photo: { img: 'wrap-lamb', alt: 'Chicken doner kebab wrap with lettuce and tomato' },
   body: ({ section, allergy }) => menuWrap(
-    section('deals', { only: ['Lunch Deal', '2 Wraps + 2 Cans'], title: 'Lunch deals', note: 'Lunch Deal: Tuesday to Thursday, 11:30am to 3pm' }),
+    section('deals', { only: ['Lunch Deal', 'Chicken Wrap Meal Deal', '2 Wraps + 2 Cans'], title: 'Lunch deals', note: 'Lunch Deal: Tuesday to Thursday, 11:30am to 3pm' }),
     section('kebabs', { title: 'Quick lunch wraps', note: 'Wrapped fresh to order' }),
     allergy) + copy(`
 <h2>How the Lunch Deal works</h2>

@@ -158,7 +158,7 @@
         if ($('.deal-go', kb) || kb.hasAttribute('data-no-add')) { return; }
         register({
           name: txt($('h3', kb)), desc: txt($('p', kb)), type: 'plain', sizes: [], base: money(txt($('b', kb))),
-          needNote: true, hint: 'Tell us your choices, including pizza flavours, sauce and drinks'
+          needNote: true, hint: /pizza/i.test(txt($('p', kb))) ? 'Tell us your choices, including pizza flavours, sauce and drinks' : 'Tell us your choice of sauce and drink'
         }, kb.firstElementChild, false);
       });
     }
