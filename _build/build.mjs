@@ -117,7 +117,7 @@ ${JSON.stringify(ld, null, 1)}
       <a href="/#loyalty">Loyalty card</a>
       <a href="#location">Location</a>
     </nav>
-    <a class="call" href="tel:+61470483325">Call to order</a>
+    <a class="call" href="tel:+61395534025">Call to order</a>
   </div>
 </header>
 
@@ -129,9 +129,9 @@ ${JSON.stringify(ld, null, 1)}
       <h1>${e(p.h1)}</h1>
       <p class="lede">${p.lede}</p>
       <div class="ctas">
-        ${p.callFirst ? `<a class="btn btn-primary" href="tel:+61470483325">Call 0470 483 325</a>
+        ${p.callFirst ? `<a class="btn btn-primary" href="tel:+61395534025">Call (03) 9553 4025</a>
         <a class="btn btn-ghost" href="${online}" ${ext}>Order pickup online</a>` : `<a class="btn btn-primary" href="${online}" ${ext}>Order pickup online</a>
-        <a class="btn btn-ghost" href="tel:+61470483325">Call 0470 483 325</a>
+        <a class="btn btn-ghost" href="tel:+61395534025">Call (03) 9553 4025</a>
         <a class="btn btn-ghost" href="${dash}" ${ext}>Get delivery on DoorDash</a>`}
       </div>
     </div>

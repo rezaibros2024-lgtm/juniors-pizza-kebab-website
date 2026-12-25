@@ -7,13 +7,13 @@ export const pages = [
 {
   slug: 'pizza-cheltenham', crumb: 'Pizza', og: 'pizza',
   title: 'Pizza Cheltenham | Takeaway at 29 Bernard St | Juniors',
-  description: 'Traditional and gourmet pizza takeaway in Cheltenham, from small to family size. See the menu and prices, then order pickup online or call 0470 483 325.',
+  description: 'Traditional and gourmet pizza takeaway in Cheltenham, from small to family size. See the menu and prices, then order pickup online or call (03) 9553 4025.',
   h1: 'Pizza in Cheltenham',
   lede: "There's been a pizza shop at 29 Bernard Street since 1990. Pick a traditional favourite or a loaded gourmet, choose your size, and we'll make it to order.",
   photo: { img: 'taste-of-the-menu', alt: 'Five freshly baked pizzas with garlic bread on the side' },
   body: ({ section, all, list, allergy }) => menuWrap(
     section('pizzas'), section('gourmet'),
-    section('deals', { only: ['Large Combo', 'Two Mediums', 'Family Feast', 'Gourmet Night', 'Mixed Feast'], title: 'Pizza deals', note: 'Order online for pickup, or call 0470 483 325' }),
+    section('deals', { only: ['Large Combo', 'Two Mediums', 'Family Feast', 'Gourmet Night', 'Mixed Feast'], title: 'Pizza deals', note: 'Order online for pickup, or call (03) 9553 4025' }),
     allergy) + copy(`
 <h2>Which size should you get?</h2>
 <p>Traditional pizzas come in four sizes: small (9 inch), medium (11 inch), large (13 inch) and family (15 inch). Gourmet pizzas start at medium, because there's more on top.</p>
@@ -31,13 +31,13 @@ export const pages = [
 {
   slug: 'kebabs-cheltenham', crumb: 'Kebabs', og: 'kebabs',
   title: 'Kebabs Cheltenham | Doner Wraps & Platters | Juniors',
-  description: 'Chicken, lamb and mixed doner kebabs in Cheltenham, plus falafel wraps and platters with chips and salad. Order pickup online or call 0470 483 325.',
+  description: 'Chicken, lamb and mixed doner kebabs in Cheltenham, plus falafel wraps and platters with chips and salad. Order pickup online or call (03) 9553 4025.',
   h1: 'Doner kebabs in Cheltenham',
   lede: 'Chicken, lamb or a mix of both, wrapped fresh with salad and sauce. Hungrier than that? Get the platter with chips.',
   photo: { img: 'wrap-mixed', alt: 'Doner kebab wrap filled with chicken, lamb, lettuce, tomato and onion' },
   body: ({ section, allergy }) => menuWrap(
     section('kebabs'), section('platters'),
-    section('deals', { only: ['Chicken Wrap Meal Deal', '2 Wraps + 2 Cans'], title: 'Kebab deals', note: 'Order online for pickup, or call 0470 483 325' }),
+    section('deals', { only: ['Chicken Wrap Meal Deal', '2 Wraps + 2 Cans'], title: 'Kebab deals', note: 'Order online for pickup, or call (03) 9553 4025' }),
     section('pizzas', { only: ['Kebab Pizza'], title: 'Kebab on a pizza', note: 'Lamb doner, onion, capsicum and garlic sauce' }),
     allergy) + copy(`
 <h2>Wrap, platter or HSP?</h2>
@@ -63,7 +63,7 @@ export const pages = [
   photo: { img: 'hsp-family', alt: 'Loaded HSP with mixed chicken and lamb doner, garlic and chilli sauce' },
   body: ({ section, allergy }) => menuWrap(
     section('hsp'),
-    section('deals', { only: ['Share HSP', 'Mixed Feast'], title: 'HSP deals', note: 'Order online for pickup, or call 0470 483 325' }),
+    section('deals', { only: ['Share HSP', 'Mixed Feast'], title: 'HSP deals', note: 'Order online for pickup, or call (03) 9553 4025' }),
     allergy) + copy(`
 <h2>How to build your HSP</h2>
 <ol>
@@ -94,7 +94,7 @@ export const pages = [
 <ul>
 <li><strong>When:</strong> Tuesday, Wednesday and Thursday, from 11:30am to 3pm.</li>
 <li><strong>What:</strong> choose a small pizza, a chicken wrap or a small HSP. A can of drink is included.</li>
-<li><strong>How:</strong> order online for pickup during those hours, or call 0470 483 325.</li>
+<li><strong>How:</strong> order online for pickup during those hours, or call (03) 9553 4025.</li>
 </ul>
 <h2>Working or shopping nearby?</h2>
 <p>We're at 29 Bernard Street, a short drive from Westfield Southland. If your break is short, order ahead online and pick it up when it's ready.</p>
@@ -105,7 +105,7 @@ export const pages = [
 {
   slug: 'catering', crumb: 'Catering and group orders', og: 'catering', callFirst: true,
   title: 'Catering & Group Orders Cheltenham | Juniors Pizza & Kebab',
-  description: 'Pizza, kebab and HSP group orders in Cheltenham for schools, clubs, workplaces and parties. Call 0470 483 325 at least 24 hours ahead to plan yours.',
+  description: 'Pizza, kebab and HSP group orders in Cheltenham for schools, clubs, workplaces and parties. Call (03) 9553 4025 at least 24 hours ahead to plan yours.',
   h1: 'Catering and group orders in Cheltenham',
   lede: "Pizzas, kebab wraps, loaded HSP, garlic bread, chips and drinks for school events, club nights, staff lunches and parties. Tell us how many you're feeding and we'll help you work out the order.",
   photo: { img: 'spread', alt: 'Table of pizzas, garlic bread and cheesy garlic bread for a group' },
@@ -115,12 +115,12 @@ export const pages = [
 <p><strong>10% off group orders over $100</strong></p>
 <p>For schools, clubs and workplaces. Order at least 24 hours ahead and say “COMMUNITY” when you call. Can't be combined with other offers.</p>
 </div>`) + menuWrap(
-    section('deals', { only: ['Party Pack', 'Large Party Pack', 'Family Feast'], title: 'Packs for a group', note: 'Call 0470 483 325 to order' }),
+    section('deals', { only: ['Party Pack', 'Large Party Pack', 'Family Feast'], title: 'Packs for a group', note: 'Call (03) 9553 4025 to order' }),
     section('hsp', { only: ['Family', 'Party/XL (large pizza box, packed to the edges)'], title: 'HSP to share', note: 'Pick your meat and sauce' }),
     allergy) + copy(`
 <h2>How to place a group order</h2>
 <ol>
-<li><strong>Call us on <a href="tel:+61470483325">0470 483 325</a>,</strong> at least 24 hours ahead if you can.</li>
+<li><strong>Call us on <a href="tel:+61395534025">(03) 9553 4025</a>,</strong> at least 24 hours ahead if you can.</li>
 <li><strong>Tell us</strong> the day, the time, how many people and any allergies.</li>
 <li><strong>Pick up</strong> from 29 Bernard Street, Cheltenham. If you need delivery, ask us when you call.</li>
 </ol>

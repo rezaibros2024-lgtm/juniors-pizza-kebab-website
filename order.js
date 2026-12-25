@@ -5,8 +5,8 @@
 (function () {
   'use strict';
 
-  var PHONE_TEL = '+61470483325';
-  var PHONE_SHOW = '0470 483 325';
+  var PHONE_TEL = '+61395534025';
+  var PHONE_SHOW = '(03) 9553 4025';
   var EMAIL = 'admin@juniorspizzakebab.com.au';
   var FB_URL = 'https://m.me/61594126336340';
   var DD_URL = 'https://www.doordash.com/store/junior%27s-pizza-cheltenham-30840739/41673549/';
