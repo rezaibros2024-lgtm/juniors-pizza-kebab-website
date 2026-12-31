@@ -113,7 +113,8 @@ ${JSON.stringify(ld, null, 1)}
     <a class="brand" href="/">${logo}</a>
     <nav aria-label="Main">
       <a href="/#menu">Full menu</a>
-      <a href="${online}" ${ext}>Order online</a>
+      <a href="${online}" ${ext}>Order pickup</a>
+      <a href="${dash}" ${ext}>Delivery</a>
       <a href="/#loyalty">Loyalty card</a>
       <a href="#location">Location</a>
     </nav>
@@ -146,6 +147,8 @@ ${others}
   <h2>Ready to order?</h2>
   <p>Order pickup online, get delivery on DoorDash, or call us and we'll have it ready.</p>
   <a class="btn btn-primary" href="${online}" ${ext}>Order pickup online</a>
+  <a class="btn btn-primary" href="${dash}" ${ext}>Get delivery on DoorDash</a>
+  <a class="btn btn-ghost" href="tel:+61395534025">Call to order: (03) 9553 4025</a>
 </section>
 
 ${footer}
@@ -167,7 +170,7 @@ out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 ${['/', ...pages.map(p => `/${p.slug}/`)].map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
 </urlset>
 `;
-out['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
+out['robots.txt'] = `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 
 const check = process.argv.includes('--check');
 let stale = 0;
