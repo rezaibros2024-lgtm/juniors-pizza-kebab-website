@@ -31,7 +31,7 @@ export const pages = [
 {
   slug: 'kebabs-cheltenham', crumb: 'Kebabs', og: 'kebabs',
   title: 'Kebabs Cheltenham | Doner Wraps & Platters | Juniors',
-  description: 'Chicken, lamb and mixed doner kebabs in Cheltenham, plus falafel wraps and platters with chips and salad. Order pickup online or call (03) 9553 4025.',
+  description: 'Chicken, lamb and mixed doner kebabs in Cheltenham, plus wraps and platters with chips and salad. Order pickup online or call (03) 9553 4025.',
   h1: 'Doner kebabs in Cheltenham',
   lede: 'Chicken, lamb or a mix of both, wrapped fresh with salad and sauce. Hungrier than that? Get the platter with chips.',
   photo: { img: 'wrap-mixed', alt: 'Doner kebab wrap filled with chicken, lamb, lettuce, tomato and onion' },
@@ -49,8 +49,6 @@ export const pages = [
 <h2>Good to know</h2>
 <h3>Choosing your sauce</h3>
 <p>We have garlic, chilli, BBQ and sweet chilli. If you're ordering online or through the basket, put your choice in the notes.</p>
-<h3>No meat?</h3>
-<p>The Falafel Wrap comes with lettuce, tomato, onion, cucumber and your choice of sauce.</p>
 <h3>Kebabs at lunchtime</h3>
 <p>We open at 11:30am from Tuesday to Sunday. A chicken wrap is also one of the choices in our Tuesday to Thursday <a href="/lunch-deals/">Lunch Deal</a>.</p>`)
 },
@@ -125,6 +123,6 @@ export const pages = [
 <li><strong>Pick up</strong> from 29 Bernard Street, Cheltenham. If you need delivery, ask us when you call.</li>
 </ol>
 <h2>Feeding a mixed crowd</h2>
-<p>A mix of <a href="/pizza-cheltenham/">pizzas</a> and <a href="/kebabs-cheltenham/">wraps</a> covers most groups, and there are vegetarian pizzas and a falafel wrap too. Our kitchen handles gluten, nuts and other allergens, so please talk to us first if anyone has an allergy.</p>`)
+<p>A mix of <a href="/pizza-cheltenham/">pizzas</a> and <a href="/kebabs-cheltenham/">wraps</a> covers most groups, and there are vegetarian pizzas too. Our kitchen handles gluten, nuts and other allergens, so please talk to us first if anyone has an allergy.</p>`)
 }
 ];
